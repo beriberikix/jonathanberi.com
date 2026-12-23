@@ -3,6 +3,8 @@
 // time by src/lib/github.ts; everything here is the editorial layer.
 //
 // `featured: true` surfaces an entry in the home page section (keep it to ~6).
+// `spotlight: true` puts a repo in the larger pair of cards above those (keep
+// it to 2); it doesn't need `featured` as well.
 // A repo `blurb` overrides its GitHub description. Give featured repos one so
 // the home page keeps its copy if the GitHub fetch fails.
 
@@ -32,6 +34,7 @@ export interface RepoEntry {
   role?: string;
   blurb?: string;
   featured?: boolean;
+  spotlight?: boolean;
 }
 
 export const opensource = {
@@ -45,6 +48,7 @@ export const opensource = {
     { id: 'hardware', label: 'USB, probes & hardware access' },
     { id: 'ai', label: 'AI, agents & LLM-ready docs' },
     { id: 'tooling', label: 'Developer tooling & ecosystem' },
+    { id: 'robotics', label: 'Robotics' },
     { id: 'languages', label: 'Languages & runtimes' },
     { id: 'other', label: 'Other' },
   ] satisfies Theme[],
@@ -147,6 +151,11 @@ export const opensource = {
       theme: 'sim',
       blurb: 'Upload and run Zephyr native_sim binaries in isolated containers, with live UART streaming.',
     },
+    {
+      repo: 'beriberikix/relaynet',
+      theme: 'sim',
+      blurb: 'A hosted, multi-user network relay that gives browser VMs internet access and private networks over a WebSocket.',
+    },
 
     // USB, probes & hardware access
     {
@@ -188,6 +197,14 @@ export const opensource = {
 
     // Developer tooling & ecosystem
     {
+      repo: 'hillab-dev/hillab',
+      name: 'HIL Lab',
+      theme: 'tooling',
+      blurb:
+        'Continuous verification for embedded systems. Builds firmware, flashes it onto real boards, emulators, and simulators, and runs your tests on every change.',
+      spotlight: true,
+    },
+    {
       repo: 'golioth/awesome-zephyr-rtos',
       theme: 'tooling',
       role: 'Creator & maintainer',
@@ -217,6 +234,16 @@ export const opensource = {
       blurb: 'Reusable moxygen templates for turning Doxygen XML into Markdown and Docusaurus pages.',
     },
     { repo: 'beriberikix/devurn-generator-web', theme: 'tooling' },
+
+    // Robotics
+    {
+      repo: 'beriberikix/spotmicro-arduino-q',
+      name: 'SpotMicro for Arduino UNO Q',
+      theme: 'robotics',
+      blurb:
+        'A 3D-printed quadruped robot dog designed around the Arduino UNO Q, with a full FreeCAD assembly, printable parts, and a bill of materials.',
+      spotlight: true,
+    },
 
     // Languages & runtimes
     {
